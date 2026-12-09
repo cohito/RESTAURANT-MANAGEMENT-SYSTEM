@@ -15,6 +15,10 @@ class Customer:
     def update_phone(self, new_phone):
         self.phone = new_phone
 
+    def update_name(self, new_name):
+        self.name = new_name
+
+
     class Customer:
       def _init_(self, customer_id, name, phone):
         self.customer_id = customer_id
@@ -24,6 +28,8 @@ class Customer:
     def _update_phone(self, new_phone):
         self.phone = new_phone
 
+    
+
 
 # --- TEST CODE ---
 # This code sits on the very left edge (0 spaces) so it runs automatically
@@ -32,3 +38,6 @@ print("Original phone:", test_customer.phone)
 
 test_customer._update_phone("987-654-3210")
 print("Updated phone:", test_customer.phone)  
+
+test_customer.update_name("Chelsea Ohito")
+print("Updated name:", test_customer.name)

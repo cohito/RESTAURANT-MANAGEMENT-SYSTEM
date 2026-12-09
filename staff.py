@@ -15,6 +15,11 @@ class Staff:
         self.salary = new_salary
         return f"Salary updated for {self.name}."
 
+    def update_position(self, new_position):
+        self.position = new_position
+        return f"Position updated for {self.name}."
+    
+
 # Import Staff class
 from staff import Staff
 
@@ -27,5 +32,8 @@ print(staff1)
 # Update staff salary
 staff1.update_salary(2800)
 
-# Display updated details
+# Update staff position
+staff1.update_position("Head Chef")
+
+# Display updated positiondetails
 print(staff1)
