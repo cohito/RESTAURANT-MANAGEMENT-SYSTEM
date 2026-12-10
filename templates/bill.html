@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Bill #{{ order.order_id }}{% endblock %}
+{% block content %}
+<h2>Bill #{{ order.order_id }}</h2>
+<p>{{ order.customer.name }} &middot; {{ order.created_at }} &middot; {{ order.status }}</p>
+<table>
+  {% for item, qty in counts.items() %}
+  <tr><td>{{ qty }} &times; {{ item.name }}</td>
+      <td class="num">€{{ "%.2f"|format(item.price * qty) }}</td></tr>
+  {% endfor %}
+  <tr><td>Subtotal</td><td class="num">€{{ "%.2f"|format(bill.subtotal) }}</td></tr>
+  <tr><td>Tax ({{ "%.0f"|format(bill.tax_rate * 100) }}%)</td>
+      <td class="num">€{{ "%.2f"|format(bill.tax_amount) }}</td></tr>
+  <tr><th>Total</th><th class="num">€{{ "%.2f"|format(bill.total) }}</th></tr>
+</table>
+<p>Thank you for dining with us!</p>
+{% endblock %}

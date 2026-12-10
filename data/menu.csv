@@ -1,0 +1,10 @@
+item_id,name,price,category,available
+1,Tomato Soup,5.50,Starter,True
+2,Garlic Bread,4.00,Starter,True
+3,Margherita Pizza,9.50,Main Course,True
+4,Grilled Chicken,12.90,Main Course,True
+5,Vegetable Curry,11.00,Main Course,True
+6,Beef Burger,13.50,Main Course,False
+7,Chocolate Cake,6.00,Dessert,True
+8,Orange Juice,3.00,Drinks,True
+9,Sparkling Water,2.50,Drinks,True

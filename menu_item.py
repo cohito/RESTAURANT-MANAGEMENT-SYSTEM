@@ -1,54 +1,62 @@
-class MenuItem:
-    """
-    Represents an individual food or drink item
-    available on the restaurant menu.
-    """
+"""Menu item module for the Restaurant Management System."""
 
-    def __init__(self, item_id, name, price, category):
-        # Store the details of the menu item
+
+class MenuItem:
+    """Represent a single food or drink item on the restaurant menu."""
+
+    def __init__(self, item_id, name, price, category, available=True):
+        """Create a menu item.
+
+        Args:
+            item_id (int): Unique number used to select the item.
+            name (str): Name of the dish or drink.
+            price (float): Price in euros; must be greater than zero.
+            category (str): Menu section, e.g. "Main Course".
+            available (bool): Whether the item can currently be ordered.
+        """
+        if price <= 0:
+            raise ValueError("Price must be greater than zero.")
         self.item_id = item_id
         self.name = name
         self.price = price
         self.category = category
-        self.available = True
+        self.available = available
 
     def get_name(self):
         """Return the name of the menu item."""
         return self.name
 
     def update_price(self, new_price):
-        """Update the price of a menu item."""
-        if new_price > 0:
-            self.price = new_price
-            print("Price updated successfully.")
-        else:
-            print("Price must be greater than zero.")
+        """Change the price, rejecting zero or negative values."""
+        if new_price <= 0:
+            raise ValueError("Price must be greater than zero.")
+        self.price = new_price
 
     def change_availability(self, status):
-        """Change whether an item is available."""
+        """Mark the item as available (True) or sold out (False)."""
         self.available = status
 
     def display_item(self):
-        """Display menu item information."""
-        print("\n--- MENU ITEM ---")
-        print("ID:", self.item_id)
-        print("Name:", self.name)
-        print("Price: €", self.price)
-        print("Category:", self.category)
+        """Print the item as one line of the menu."""
+        status = "" if self.available else " (sold out)"
+        print(f"{self.item_id:>3}. {self.name:<25} €{self.price:>6.2f}"
+              f"  [{self.category}]{status}")
 
-        if self.available:
-            print("Availability: Available")
-        else:
-            print("Availability: Not available")
+    def to_csv_row(self):
+        """Return the item as a list of values for writing to a CSV file."""
+        return [self.item_id, self.name, f"{self.price:.2f}",
+                self.category, self.available]
 
-# Create a sample menu item
-item1 = MenuItem(1, "Chicken", 8.50, "Main Course")
+    @classmethod
+    def from_csv_row(cls, row):
+        """Build a MenuItem from a dictionary read by csv.DictReader."""
+        return cls(int(row["item_id"]), row["name"], float(row["price"]),
+                   row["category"], row["available"] == "True")
 
-# Display the item
-item1.display_item()
 
-# Update the price
-item1.update_price(9.50)
-
-# Display the updated information
-item1.display_item()
+if __name__ == "__main__":
+    # Quick manual test: runs only when this file is executed directly.
+    item = MenuItem(1, "Chicken", 8.50, "Main Course")
+    item.display_item()
+    item.update_price(9.50)
+    item.display_item()

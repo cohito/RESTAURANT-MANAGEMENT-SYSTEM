@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Restaurant Management System{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px;
+           margin: 2rem auto; padding: 0 1rem; color: #222; }
+    header { display: flex; justify-content: space-between;
+             align-items: baseline; border-bottom: 2px solid #222; }
+    nav a { margin-left: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; }
+    td, th { padding: .35rem .25rem; border-bottom: 1px solid #ddd;
+             text-align: left; }
+    .num { text-align: right; }
+    input[type=number] { width: 4rem; }
+    .error { background: #fde8e8; color: #9b1c1c; padding: .6rem; }
+    .muted { color: #888; }
+    button { padding: .5rem 1.2rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ restaurant_name|default("Gisma Bistro") }}</h1>
+    <nav><a href="{{ url_for('index') }}">New order</a>
+         <a href="{{ url_for('bills') }}">Bills</a></nav>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

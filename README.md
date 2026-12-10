@@ -1,110 +1,171 @@
-# 🍽️ Restaurant Management System
+# Restaurant Management System
 
-A Python application for managing the day-to-day operations of a restaurant: menu items, customers, orders, staff, and billing.
+A menu-driven Python application for a small restaurant ("Gisma Bistro").
+Staff can view and edit the menu, take customer orders, print itemised bills
+with tax, and keep records of customers and employees. All data is stored in
+CSV files, so it is kept between runs.
 
-## 📖 Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Class Overview](#class-overview)
-- [Example](#example)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [Author](#author)
+Built for the B100 *Introduction to Computer Programming with Python* module.
 
-## Overview
-This project models the core parts of a restaurant using an object-oriented design. Each part of the business (menu, customers, orders, staff, bills) lives in its own module, which keeps the code easy to read, test, and extend.
+## Key features
 
-## Features
-- **Menu management:** create menu items with names, prices, and categories
-- **Customer management:** store and manage customer details
-- **Order handling:** create orders, add items, and track them
-- **Staff management:** keep records of employees and their roles
-- **Billing:** generate a bill for an order, including totals [and tax/discounts]
+- **Menu management**: view the menu by category, add items, change prices,
+  and mark items as sold out or available again.
+- **Order taking**: enter a customer, add items with quantities, and get a
+  running order.
+- **Billing**: itemised bill with subtotal, 7% tax and total. Paid bills are
+  saved to `data/bills.csv`.
+- **Customers and staff**: customers are recognised by phone number, and
+  staff can be listed and added.
+- **Persistent data**: the menu, customers and staff are loaded from CSV at
+  start-up and saved on exit.
+- **Input validation**: invalid numbers, unknown item IDs, sold-out items and
+  missing or damaged data files are handled without crashing.
+- **Optional web interface** (`app.py`): the same classes behind a small Flask
+  site that runs on localhost or Vercel.
 
-## Project Structure
+## Project structure
+
 ```
 RESTAURANT-MANAGEMENT-SYSTEM/
-├── main.py        # Entry point of the application
-├── menu_item.py   # MenuItem class: dishes and drinks
-├── customer.py    # Customer class: customer details
-├── order.py       # Order class: items ordered by a customer
-├── staff.py       # Staff class: employee records
-├── bill.py        # Bill class: calculates and prints the bill
+├── main.py           # Entry point: menu-driven terminal program
+├── restaurant.py     # Restaurant class: holds all data, reads/writes CSV files
+├── menu_item.py      # MenuItem class: a dish or drink
+├── customer.py       # Customer class: customer details
+├── order.py          # Order class: items ordered by a customer
+├── bill.py           # Bill class: tax, totals, printing and saving bills
+├── staff.py          # Staff class: employee records
+├── app.py            # Optional Flask web interface (localhost / Vercel)
+├── templates/        # HTML templates for the web interface
+├── data/
+│   ├── menu.csv      # Sample menu
+│   ├── customers.csv # Sample customers
+│   └── staff.csv     # Sample staff
+├── requirements.txt  # Only needed for the web interface (Flask)
 └── README.md
 ```
 
-## Getting Started
+## Class overview
 
-### Prerequisites
-- Python 3.8 or higher ([download](https://www.python.org/downloads/))
-- Git
+| Class | Module | Responsibility | Main methods |
+|-------|--------|----------------|--------------|
+| `Restaurant` | `restaurant.py` | Holds the menu, customers and staff, and handles CSV file I/O | `load_data`, `save_data`, `add_menu_item`, `find_menu_item`, `get_menu_by_category`, `find_or_create_customer`, `new_order_id` |
+| `MenuItem` | `menu_item.py` | A dish or drink with price, category and availability | `get_name`, `update_price`, `change_availability`, `display_item`, `to_csv_row`, `from_csv_row` |
+| `Customer` | `customer.py` | A customer's ID, name and phone | `display_info`, `update_phone`, `update_name`, `to_csv_row`, `from_csv_row` |
+| `Order` | `order.py` | A customer's list of ordered items and its status | `add_item`, `remove_item`, `get_item_counts`, `calculate_total`, `update_status`, `display_order` |
+| `Bill` | `bill.py` | Tax and totals for an order | `calculate_subtotal`, `calculate_tax`, `calculate_total`, `set_tax_rate`, `print_bill`, `save_to_file` |
+| `Staff` | `staff.py` | An employee's position and salary | `update_salary`, `update_position`, `give_raise`, `to_csv_row`, `from_csv_row` |
 
-### Installation
+A `Restaurant` holds many `MenuItem`, `Customer` and `Staff` objects. An `Order`
+belongs to one `Customer` and contains many `MenuItem`s. A `Bill` is created
+for one `Order`.
+
+## Installation
+
+Requires **Python 3.8 or newer**. The terminal program uses only the
+standard library.
+
 ```bash
-# Clone the repository
 git clone https://github.com/cohito/RESTAURANT-MANAGEMENT-SYSTEM.git
-
-# Move into the project folder
 cd RESTAURANT-MANAGEMENT-SYSTEM
 ```
 
-This project uses only the Python standard library [update this if you add dependencies], so no extra packages are needed.
-
-## Usage
-Run the application from the project folder:
+## Running the program
 
 ```bash
 python main.py
 ```
 
-[Describe what happens when it runs, e.g. a menu of options in the terminal, or a demo that creates sample orders.]
+On Windows, use `py main.py` if `python` is not recognised.
 
-## Class Overview
-| Module | Class | Responsibility |
-|--------|-------|----------------|
-| `menu_item.py` | `MenuItem` | Represents a dish or drink with a name and price |
-| `customer.py` | `Customer` | Holds customer information |
-| `order.py` | `Order` | Links a customer to the menu items they ordered |
-| `staff.py` | `Staff` | Represents a staff member and their role |
-| `bill.py` | `Bill` | Calculates totals and produces the final bill |
+Each class file can also be run on its own (for example `python order.py`)
+to try out that class with sample data.
 
-## Example
-```python
-# Illustrative example: adjust to match your actual class signatures
-from menu_item import MenuItem
-from customer import Customer
-from order import Order
-from bill import Bill
+## Example usage
 
-pizza = MenuItem("Margherita Pizza", 9.50)
-customer = Customer("Anna")
+```
+================================
+   RESTAURANT MANAGEMENT SYSTEM
+   Gisma Bistro
+================================
 
-order = Order(customer)
-order.add_item(pizza)
+1. View menu
+2. Take a new order
+3. Add a menu item
+4. Edit a menu item
+5. View / add staff
+6. View customers
+0. Save and exit
 
-bill = Bill(order)
-print(bill)
+Enter your choice: 2
+Customer name: Anna Schmidt
+Customer phone: 01761234567
+...
+Enter item IDs to add. Enter 0 when the order is complete.
+Item ID: abc
+Please enter a whole number.
+Item ID: 6
+Quantity: 1
+Could not add item: Beef Burger is sold out.
+Item ID: 3
+Quantity: 2
+Added 2 x Margherita Pizza.
+Item ID: 8
+Quantity: 1
+Added 1 x Orange Juice.
+Item ID: 0
+
+========== CUSTOMER BILL ==========
+Order #1  2026-12-10 10:51
+Customer: Anna Schmidt
+-----------------------------------
+2 x Margherita Pizza     €  19.00
+1 x Orange Juice         €   3.00
+-----------------------------------
+Subtotal:                €  22.00
+Tax (7%):                €   1.54
+TOTAL:                   €  23.54
+===================================
+Thank you for dining with us!
+Mark as paid and save the bill? (y/n): y
+Bill saved to bills.csv.
 ```
 
-## Roadmap
-- [ ] Save data to a file or database (JSON / SQLite)
-- [ ] Table and reservation management
-- [ ] Inventory tracking
-- [ ] Sales reports
-- [ ] Unit tests
-- [ ] Graphical or web interface
+## Optional: web interface
 
-## Contributing
-Contributions and suggestions are welcome.
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Commit your changes (`git commit -m "Add my feature"`)
-4. Push to the branch (`git push origin feature/my-feature`)
-5. Open a Pull Request
+### On localhost
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python app.py
+```
+
+Then open <http://127.0.0.1:5000> in a browser. Press `Ctrl+C` to stop.
+
+### On Vercel
+
+1. Install the Vercel CLI: `npm install -g vercel` (needs Node.js).
+2. From the project folder, run `vercel` and log in. Accept the defaults;
+   Vercel detects the Flask `app` in `app.py` and installs `requirements.txt`.
+3. Run `vercel --prod` to publish to the production URL.
+
+Alternatively, import the GitHub repository at <https://vercel.com/new>.
+
+**Limitation:** Vercel's file system is read-only, so the web version saves
+bills to `/tmp`. That data is lost whenever the server restarts. A real
+deployment would need a database.
+
+## Data files
+
+| File | Contents |
+|------|----------|
+| `data/menu.csv` | `item_id,name,price,category,available` |
+| `data/customers.csv` | `customer_id,name,phone` |
+| `data/staff.csv` | `staff_id,name,position,salary` |
+| `data/bills.csv` | Created automatically when the first bill is saved |
 
 ## Author
-**cohito**: [github.com/cohito](https://github.com/cohito)
 
+**cohito**: [github.com/cohito](https://github.com/cohito)

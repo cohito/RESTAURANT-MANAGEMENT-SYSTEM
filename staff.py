@@ -1,39 +1,52 @@
-class Staff:
+"""Staff module for the Restaurant Management System."""
 
-    # Initialize staff details
-    def __init__(self, name, position, salary):
+
+class Staff:
+    """Represent an employee of the restaurant."""
+
+    def __init__(self, staff_id, name, position, salary):
+        """Create a staff member with an ID, name, job title and salary."""
+        self.staff_id = staff_id
         self.name = name
         self.position = position
         self.salary = salary
 
-    # Display staff information
     def __str__(self):
-        return f"Staff: {self.name}, Position: {self.position}, Salary: €{self.salary}"
+        """Return a readable one-line description of the staff member."""
+        return (f"{self.staff_id}: {self.name}, {self.position}, "
+                f"€{self.salary:,.2f}/month")
 
-    # Update staff salary
     def update_salary(self, new_salary):
+        """Change the monthly salary; it cannot be negative."""
+        if new_salary < 0:
+            raise ValueError("Salary cannot be negative.")
         self.salary = new_salary
-        return f"Salary updated for {self.name}."
 
     def update_position(self, new_position):
+        """Change the staff member's job title."""
         self.position = new_position
-        return f"Position updated for {self.name}."
-    
 
-# Import Staff class
-from staff import Staff
+    def give_raise(self, percent):
+        """Increase the salary by a percentage and return the new salary."""
+        if percent <= 0:
+            raise ValueError("Raise percentage must be positive.")
+        self.salary = round(self.salary * (1 + percent / 100), 2)
+        return self.salary
 
-# Create a staff member
-staff1 = Staff("Jean", "Chef", 2500)
+    def to_csv_row(self):
+        """Return the staff member as a list of values for a CSV file."""
+        return [self.staff_id, self.name, self.position, f"{self.salary:.2f}"]
 
-# Display staff details
-print(staff1)
+    @classmethod
+    def from_csv_row(cls, row):
+        """Build a Staff object from a dictionary read by csv.DictReader."""
+        return cls(row["staff_id"], row["name"], row["position"],
+                   float(row["salary"]))
 
-# Update staff salary
-staff1.update_salary(2800)
 
-# Update staff position
-staff1.update_position("Head Chef")
-
-# Display updated positiondetails
-print(staff1)
+if __name__ == "__main__":
+    # Quick manual test: runs only when this file is executed directly.
+    chef = Staff("S001", "Jean", "Chef", 2500)
+    chef.update_position("Head Chef")
+    chef.give_raise(10)
+    print(chef)
