@@ -1,10 +1,19 @@
-item_id,name,price,category,available
-1,Tomato Soup,5.50,Starter,True
-2,Garlic Bread,4.00,Starter,True
-3,Margherita Pizza,9.50,Main Course,True
-4,Grilled Chicken,12.90,Main Course,True
-5,Vegetable Curry,11.00,Main Course,True
-6,Beef Burger,13.50,Main Course,False
-7,Chocolate Cake,6.00,Dessert,True
-8,Orange Juice,3.00,Drinks,True
-9,Sparkling Water,2.50,Drinks,True
+item_id,name,price,category,available,description,tags
+1,Samosa (3 pcs),5.50,Starters,True,"Crisp pastry triangles filled with spiced minced beef, onion and coriander. East Africa.",Halal
+2,Akara,5.00,Starters,True,Golden black-eyed bean fritters with a fresh pepper dip. Nigeria.,Vegan;Gluten-free
+3,Suya Skewers,7.50,Starters,True,"Flame-grilled beef dusted with peanut yaji spice, red onion and tomato. Nigeria.",Spicy;Halal
+4,Kachumbari Salad,4.50,Starters,True,"Tomato, red onion, chilli and coriander with lime. Kenya.",Vegan;Gluten-free
+5,Nyama Choma,16.50,Mains,True,Slow-roasted goat ribs served with ugali and kachumbari. Kenya.,Gluten-free;Halal
+6,Jollof Rice & Chicken,14.00,Mains,True,Smoky tomato and pepper rice with grilled chicken and fried plantain. West Africa.,Spicy;Halal
+7,Doro Wat with Injera,15.50,Mains,True,"Berbere-spiced chicken stew with a boiled egg, on soft teff injera. Ethiopia.",Spicy;Gluten-free
+8,Egusi & Pounded Yam,15.00,Mains,True,"Melon-seed and spinach stew with beef, served with pounded yam. Nigeria.",Gluten-free
+9,Bobotie,14.50,Mains,False,"Curried minced beef baked under a golden egg custard, with yellow rice. South Africa.",
+10,Swahili Pilau,13.00,Mains,True,"Fragrant rice cooked with beef, cumin, cardamom and cloves. Kenyan coast.",Halal
+11,Ugali & Sukuma Wiki,9.50,Mains,True,Maize meal with collard greens sauteed in tomato and onion. Kenya.,Vegan;Gluten-free
+12,Misir Wat,11.50,Mains,True,"Red lentils simmered in berbere and spiced oil, with injera. Ethiopia.",Vegan;Spicy;Gluten-free
+13,Mandazi (4 pcs),4.50,Desserts,True,Lightly sweet coconut and cardamom doughnuts. East Africa.,Vegetarian
+14,Malva Pudding,6.50,Desserts,True,Warm apricot sponge with toffee sauce and custard. South Africa.,Vegetarian
+15,Kenyan Chai,3.00,Drinks,True,"Black tea brewed with milk, ginger and cardamom.",Vegetarian
+16,Hibiscus Iced Tea (Zobo),3.50,Drinks,True,Chilled hibiscus with ginger and pineapple. West Africa.,Vegan
+17,Rooibos Tea,2.80,Drinks,True,Naturally caffeine-free red bush tea. South Africa.,Vegan
+18,Fresh Passion Juice,4.00,Drinks,True,Freshly pressed passion fruit.,Vegan

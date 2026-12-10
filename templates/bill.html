@@ -1,17 +1,48 @@
 {% extends "base.html" %}
 {% block title %}Bill #{{ order.order_id }}{% endblock %}
 {% block content %}
-<h2>Bill #{{ order.order_id }}</h2>
-<p>{{ order.customer.name }} &middot; {{ order.created_at }} &middot; {{ order.status }}</p>
-<table>
-  {% for item, qty in counts.items() %}
-  <tr><td>{{ qty }} &times; {{ item.name }}</td>
-      <td class="num">€{{ "%.2f"|format(item.price * qty) }}</td></tr>
-  {% endfor %}
-  <tr><td>Subtotal</td><td class="num">€{{ "%.2f"|format(bill.subtotal) }}</td></tr>
-  <tr><td>Tax ({{ "%.0f"|format(bill.tax_rate * 100) }}%)</td>
-      <td class="num">€{{ "%.2f"|format(bill.tax_amount) }}</td></tr>
-  <tr><th>Total</th><th class="num">€{{ "%.2f"|format(bill.total) }}</th></tr>
-</table>
-<p>Thank you for dining with us!</p>
+<div class="container narrow">
+  <div class="confirm" role="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <strong>Order #{{ order.order_id }} placed</strong>
+      <span>{% if saved %}The bill has been saved to the sales record.{% else %}Note: the bill could not be saved to the sales record.{% endif %}</span>
+    </div>
+  </div>
+
+  <article class="receipt" aria-label="Bill for order {{ order.order_id }}">
+    <div class="kente" aria-hidden="true"></div>
+    <header class="receipt-head">
+      <h1>{{ restaurant_name }}</h1>
+      <p>Flavours from across Africa</p>
+    </header>
+    <dl class="receipt-meta">
+      <div><dt>Bill</dt><dd>#{{ order.order_id }}</dd></div>
+      <div><dt>Date</dt><dd>{{ order.created_at }}</dd></div>
+      <div><dt>Customer</dt><dd>{{ order.customer.name }}</dd></div>
+      <div><dt>Status</dt><dd><span class="badge-paid">{{ order.status }}</span></dd></div>
+    </dl>
+    <table class="receipt-lines">
+      <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Amount</th></tr></thead>
+      <tbody>
+      {% for item, qty in counts.items() %}
+        <tr><td>{{ item.name }}<small>€{{ "%.2f"|format(item.price) }} each</small></td>
+            <td class="num">{{ qty }}</td>
+            <td class="num">€{{ "%.2f"|format(item.price * qty) }}</td></tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">Subtotal</td><td class="num">€{{ "%.2f"|format(bill.subtotal) }}</td></tr>
+        <tr><td colspan="2">Tax ({{ "%.0f"|format(bill.tax_rate * 100) }}%)</td><td class="num">€{{ "%.2f"|format(bill.tax_amount) }}</td></tr>
+        <tr class="grand"><td colspan="2">Total</td><td class="num">€{{ "%.2f"|format(bill.total) }}</td></tr>
+      </tfoot>
+    </table>
+    <p class="receipt-thanks">Asante sana! Thank you for dining with us.</p>
+  </article>
+
+  <div class="actions no-print">
+    <button type="button" class="btn btn-secondary" onclick="window.print()">Print bill</button>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Start a new order</a>
+  </div>
+</div>
 {% endblock %}

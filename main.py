@@ -5,7 +5,7 @@ Run with:  python main.py
 
 from bill import Bill
 from order import Order
-from restaurant import Restaurant
+from restaurant import RESTAURANT_NAME, Restaurant
 from staff import Staff
 
 TAX_RATE = 0.07  # 7% tax added to every bill; change to match local rules.
@@ -104,8 +104,12 @@ def add_menu_item(restaurant):
     """Ask for details and add a new dish or drink to the menu."""
     name = ask_text("Item name: ")
     price = ask_float("Price (€): ")
-    category = ask_text("Category (e.g. Starter, Main Course, Drinks): ")
-    item = restaurant.add_menu_item(name, price, category)
+    category = ask_text("Category (e.g. Starters, Mains, Drinks): ")
+    description = input("Short description (optional): ").strip()
+    tags_text = input("Tags separated by commas, e.g. Vegetarian, Spicy "
+                      "(optional): ")
+    tags = [tag.strip() for tag in tags_text.split(",") if tag.strip()]
+    item = restaurant.add_menu_item(name, price, category, description, tags)
     print(f"Added '{item.name}' with ID {item.item_id}.")
 
 
@@ -166,7 +170,7 @@ MENU_OPTIONS = {
 
 def main():
     """Load data, run the menu loop until the user exits, then save."""
-    restaurant = Restaurant("Gisma Bistro")
+    restaurant = Restaurant(RESTAURANT_NAME)
     restaurant.load_data()
 
     print("================================")

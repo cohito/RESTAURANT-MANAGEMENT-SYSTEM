@@ -1,6 +1,8 @@
 # Restaurant Management System
 
-A menu-driven Python application for a small restaurant ("Gisma Bistro").
+A menu-driven Python application for **Jikoni Afrika**, a small restaurant
+serving dishes from across Africa: Kenyan nyama choma, West African jollof,
+Ethiopian doro wat and more.
 Staff can view and edit the menu, take customer orders, print itemised bills
 with tax, and keep records of customers and employees. All data is stored in
 CSV files, so it is kept between runs.
@@ -9,8 +11,9 @@ Built for the B100 *Introduction to Computer Programming with Python* module.
 
 ## Key features
 
-- **Menu management**: view the menu by category, add items, change prices,
-  and mark items as sold out or available again.
+- **Menu management**: view the menu by category with descriptions and
+  dietary tags (Vegan, Spicy, Halal...), add items, change prices, and mark
+  items as sold out or available again.
 - **Order taking**: enter a customer, add items with quantities, and get a
   running order.
 - **Billing**: itemised bill with subtotal, 7% tax and total. Paid bills are
@@ -21,8 +24,10 @@ Built for the B100 *Introduction to Computer Programming with Python* module.
   start-up and saved on exit.
 - **Input validation**: invalid numbers, unknown item IDs, sold-out items and
   missing or damaged data files are handled without crashing.
-- **Optional web interface** (`app.py`): the same classes behind a small Flask
-  site that runs on localhost or Vercel.
+- **Optional web interface** (`app.py`): the same classes behind a Flask site
+  that runs on localhost or Vercel, with a live order summary, quantity
+  steppers, clear error messages, a printable receipt and a sales dashboard.
+  It works on phones and desktops.
 
 ## Project structure
 
@@ -37,6 +42,7 @@ RESTAURANT-MANAGEMENT-SYSTEM/
 ├── staff.py          # Staff class: employee records
 ├── app.py            # Optional Flask web interface (localhost / Vercel)
 ├── templates/        # HTML templates for the web interface
+├── static/           # CSS and JavaScript for the web interface
 ├── data/
 │   ├── menu.csv      # Sample menu
 │   ├── customers.csv # Sample customers
@@ -50,7 +56,7 @@ RESTAURANT-MANAGEMENT-SYSTEM/
 | Class | Module | Responsibility | Main methods |
 |-------|--------|----------------|--------------|
 | `Restaurant` | `restaurant.py` | Holds the menu, customers and staff, and handles CSV file I/O | `load_data`, `save_data`, `add_menu_item`, `find_menu_item`, `get_menu_by_category`, `find_or_create_customer`, `new_order_id` |
-| `MenuItem` | `menu_item.py` | A dish or drink with price, category and availability | `get_name`, `update_price`, `change_availability`, `display_item`, `to_csv_row`, `from_csv_row` |
+| `MenuItem` | `menu_item.py` | A dish or drink with price, category, availability, description and tags | `get_name`, `update_price`, `change_availability`, `display_item`, `to_csv_row`, `from_csv_row` |
 | `Customer` | `customer.py` | A customer's ID, name and phone | `display_info`, `update_phone`, `update_name`, `to_csv_row`, `from_csv_row` |
 | `Order` | `order.py` | A customer's list of ordered items and its status | `add_item`, `remove_item`, `get_item_counts`, `calculate_total`, `update_status`, `display_order` |
 | `Bill` | `bill.py` | Tax and totals for an order | `calculate_subtotal`, `calculate_tax`, `calculate_total`, `set_tax_rate`, `print_bill`, `save_to_file` |
@@ -86,7 +92,7 @@ to try out that class with sample data.
 ```
 ================================
    RESTAURANT MANAGEMENT SYSTEM
-   Gisma Bistro
+   Jikoni Afrika
 ================================
 
 1. View menu
@@ -98,34 +104,34 @@ to try out that class with sample data.
 0. Save and exit
 
 Enter your choice: 2
-Customer name: Anna Schmidt
-Customer phone: 01761234567
+Customer name: Wanjiru Kamau
+Customer phone: 0700111222
 ...
 Enter item IDs to add. Enter 0 when the order is complete.
 Item ID: abc
 Please enter a whole number.
+Item ID: 9
+Quantity: 1
+Could not add item: Bobotie is sold out.
 Item ID: 6
-Quantity: 1
-Could not add item: Beef Burger is sold out.
-Item ID: 3
 Quantity: 2
-Added 2 x Margherita Pizza.
-Item ID: 8
-Quantity: 1
-Added 1 x Orange Juice.
+Added 2 x Jollof Rice & Chicken.
+Item ID: 15
+Quantity: 2
+Added 2 x Kenyan Chai.
 Item ID: 0
 
-========== CUSTOMER BILL ==========
-Order #1  2026-12-10 10:51
-Customer: Anna Schmidt
------------------------------------
-2 x Margherita Pizza     €  19.00
-1 x Orange Juice         €   3.00
------------------------------------
-Subtotal:                €  22.00
-Tax (7%):                €   1.54
-TOTAL:                   €  23.54
-===================================
+============ CUSTOMER BILL ============
+Order #1  2026-12-10 11:05
+Customer: Wanjiru Kamau
+---------------------------------------
+ 2 x Jollof Rice & Chicken      €  28.00
+ 2 x Kenyan Chai                €   6.00
+---------------------------------------
+Subtotal:                      €  34.00
+Tax (7%):                      €   2.38
+TOTAL:                         €  36.38
+=======================================
 Thank you for dining with us!
 Mark as paid and save the bill? (y/n): y
 Bill saved to bills.csv.
@@ -161,7 +167,7 @@ deployment would need a database.
 
 | File | Contents |
 |------|----------|
-| `data/menu.csv` | `item_id,name,price,category,available` |
+| `data/menu.csv` | `item_id,name,price,category,available,description,tags` (tags separated by `;`) |
 | `data/customers.csv` | `customer_id,name,phone` |
 | `data/staff.csv` | `staff_id,name,position,salary` |
 | `data/bills.csv` | Created automatically when the first bill is saved |

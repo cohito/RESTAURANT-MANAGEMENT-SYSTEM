@@ -42,20 +42,20 @@ class Bill:
     def print_bill(self):
         """Print an itemised bill to the screen."""
         self.calculate_total()
-        print("\n========== CUSTOMER BILL ==========")
+        print("\n============ CUSTOMER BILL ============")
         print(f"Order #{self.order.order_id}  {self.order.created_at}")
         print(f"Customer: {self.order.customer.name}")
-        print("-----------------------------------")
+        print("-" * 39)
         for item, qty in self.order.get_item_counts().items():
-            print(f"{qty} x {item.name:<20} €{item.price * qty:>7.2f}")
-        print("-----------------------------------")
+            print(f"{qty:>2} x {item.name:<26} €{item.price * qty:>7.2f}")
+        print("-" * 39)
         tax_label = f"Tax ({self.tax_rate:.0%}):"
-        # Labels are padded to 25 characters so the € signs line up with
+        # Labels are padded to 31 characters so the € signs line up with
         # the item lines above.
-        print(f"{'Subtotal:':<25}€{self.subtotal:>7.2f}")
-        print(f"{tax_label:<25}€{self.tax_amount:>7.2f}")
-        print(f"{'TOTAL:':<25}€{self.total:>7.2f}")
-        print("===================================")
+        print(f"{'Subtotal:':<31}€{self.subtotal:>7.2f}")
+        print(f"{tax_label:<31}€{self.tax_amount:>7.2f}")
+        print(f"{'TOTAL:':<31}€{self.total:>7.2f}")
+        print("=======================================")
         print("Thank you for dining with us!")
 
     def save_to_file(self, path):

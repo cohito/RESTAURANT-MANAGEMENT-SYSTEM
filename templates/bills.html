@@ -1,14 +1,36 @@
 {% extends "base.html" %}
-{% block title %}Saved bills{% endblock %}
+{% block title %}Sales{% endblock %}
 {% block content %}
-<h2>Saved bills</h2>
-<table>
-  <tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th class="num">Total</th></tr>
-  {% for row in rows %}
-  <tr><td>{{ row.order_id }}</td><td>{{ row.date }}</td><td>{{ row.customer }}</td>
-      <td>{{ row["items"] }}</td><td class="num">€{{ row.total }}</td></tr>
+<div class="container">
+  <div class="page-head">
+    <h1>Sales</h1>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">New order</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Orders</span><span class="stat-value">{{ rows|length }}</span></div>
+    <div class="stat"><span class="stat-label">Revenue</span><span class="stat-value">€{{ "%.2f"|format(revenue) }}</span></div>
+    <div class="stat"><span class="stat-label">Average order</span><span class="stat-value">€{{ "%.2f"|format(average) }}</span></div>
+  </div>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th scope="col">Bill</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr><td>#{{ row.order_id }}</td><td class="nowrap">{{ row.date }}</td><td>{{ row.customer }}</td>
+            <td class="muted">{{ row["items"] }}</td><td class="num strong">€{{ row.total }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
   {% else %}
-  <tr><td colspan="5" class="muted">No bills yet.</td></tr>
-  {% endfor %}
-</table>
+  <div class="empty-state">
+    <h2>No sales yet</h2>
+    <p>Bills appear here as soon as the first order is placed.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Take the first order</a>
+  </div>
+  {% endif %}
+</div>
 {% endblock %}

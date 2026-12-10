@@ -7,8 +7,12 @@ from customer import Customer
 from menu_item import MenuItem
 from staff import Staff
 
+# Name shown in the terminal program and on the website.
+RESTAURANT_NAME = "Jikoni Afrika"
+
 # Column headers for each CSV file, used when saving.
-MENU_HEADER = ["item_id", "name", "price", "category", "available"]
+MENU_HEADER = ["item_id", "name", "price", "category", "available",
+               "description", "tags"]
 CUSTOMER_HEADER = ["customer_id", "name", "phone"]
 STAFF_HEADER = ["staff_id", "name", "position", "salary"]
 
@@ -97,10 +101,12 @@ class Restaurant:
 
     # ---------- menu ----------
 
-    def add_menu_item(self, name, price, category):
+    def add_menu_item(self, name, price, category, description="",
+                      tags=None):
         """Create a new menu item with the next free ID and return it."""
         new_id = max(self.menu, default=0) + 1
-        item = MenuItem(new_id, name, price, category)
+        item = MenuItem(new_id, name, price, category,
+                        description=description, tags=tags)
         self.menu[new_id] = item
         return item
 
@@ -120,9 +126,17 @@ class Restaurant:
     # ---------- customers and orders ----------
 
     def find_or_create_customer(self, name, phone):
-        """Return the customer with this phone number, creating one if new."""
+        """Return the customer with this phone number, creating one if new.
+
+        Phone numbers are compared by their digits only, so "0712 345 678"
+        and "0712345678" match. A returning customer's name is updated if
+        it was typed differently this time.
+        """
+        digits = "".join(ch for ch in phone if ch.isdigit())
         for customer in self.customers.values():
-            if customer.phone == phone:
+            if "".join(ch for ch in customer.phone if ch.isdigit()) == digits:
+                if customer.name != name:
+                    customer.update_name(name)
                 return customer
         new_id = f"C{len(self.customers) + 1:03d}"
         customer = Customer(new_id, name, phone)
