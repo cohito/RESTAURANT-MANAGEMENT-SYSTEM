@@ -48,6 +48,8 @@ RESTAURANT-MANAGEMENT-SYSTEM/
 │   ├── customers.csv # Sample customers
 │   └── staff.csv     # Sample staff
 ├── requirements.txt  # Only needed for the web interface (Flask)
+├── requirements-dev.txt # Test tools: pytest and Playwright
+├── tests/            # Playwright browser tests
 └── README.md
 ```
 
@@ -60,7 +62,7 @@ RESTAURANT-MANAGEMENT-SYSTEM/
 | `Customer` | `customer.py` | A customer's ID, name and phone | `display_info`, `update_phone`, `update_name`, `to_csv_row`, `from_csv_row` |
 | `Order` | `order.py` | A customer's list of ordered items and its status | `add_item`, `remove_item`, `get_item_counts`, `calculate_total`, `update_status`, `display_order` |
 | `Bill` | `bill.py` | Tax and totals for an order | `calculate_subtotal`, `calculate_tax`, `calculate_total`, `set_tax_rate`, `print_bill`, `save_to_file` |
-| `Staff` | `staff.py` | An employee's position and salary | `update_salary`, `update_position`, `give_raise`, `to_csv_row`, `from_csv_row` |
+| `Staff` | `staff.py` | An employee's position and salary | `update_salary`, `update_position`, `to_csv_row`, `from_csv_row` |
 
 A `Restaurant` holds many `MenuItem`, `Customer` and `Staff` objects. An `Order`
 belongs to one `Customer` and contains many `MenuItem`s. A `Bill` is created
@@ -162,6 +164,26 @@ Alternatively, import the GitHub repository at <https://vercel.com/new>.
 **Limitation:** Vercel's file system is read-only, so the web version saves
 bills to `/tmp`. That data is lost whenever the server restarts. A real
 deployment would need a database.
+
+## Automated browser tests
+
+`tests/test_web_ui.py` holds 13 end-to-end tests written with
+[Playwright](https://playwright.dev/python/) and pytest. Each test opens the
+web interface in a real browser, clicks and types like a user, and checks
+what appears on screen. The menu, live totals and tax, the receipt, error
+messages, the sales page and the phone layout are all covered.
+
+The tests start their own copy of the website, so nothing else needs to be
+running, and they save bills to a temporary file, so `data/` is never
+changed.
+
+```bash
+pip install -r requirements-dev.txt
+pytest --browser-channel msedge     # uses the installed Microsoft Edge
+```
+
+Without Edge, run `playwright install chromium` once and then just `pytest`.
+Screenshots of each step are saved to `tests/screenshots/`.
 
 ## Data files
 

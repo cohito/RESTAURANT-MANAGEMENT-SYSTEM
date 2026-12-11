@@ -1,4 +1,10 @@
 staff_id,name,position,salary
 S001,Jean,Head Chef,2800.00
-S002,Amina,Waiter,1900.00
+S002,Amina,Waitress,1900.00
 S003,Lukas,Cashier,2000.00
+S004,Kwame,Waiter,1900.00
+S005,Fatuma,Sous Chef,2400.00
+S006,Tendai,Bartender,2000.00
+S007,Zawadi,Host,1850.00
+S008,Musa,Kitchen Porter,1700.00
+S009,Grace,Restaurant Manager,3200.00

@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .vercel/
 data/bills.csv
+tests/screenshots/
+.pytest_cache/
