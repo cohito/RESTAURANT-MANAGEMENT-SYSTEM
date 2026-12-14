@@ -7,7 +7,7 @@ Staff can view and edit the menu, take customer orders, print itemised bills
 with tax, and keep records of customers and employees. All data is stored in
 CSV files, so it is kept between runs.
 
-Built for the B100 *Introduction to Computer Programming with Python* module.
+Built for the *Introduction to Computer Programming with Python* module.
 
 ## Key features
 
