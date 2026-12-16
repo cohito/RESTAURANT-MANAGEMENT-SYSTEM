@@ -76,9 +76,9 @@
       <fieldset class="customer">
         <legend>Customer details</legend>
         <label for="name">Full name</label>
-        <input id="name" name="name" autocomplete="name" required value="{{ form.get('name', '') }}" placeholder="e.g. Wanjiru Kamau">
+        <input id="name" name="name" autocomplete="name" required value="{{ form.get('name', '') }}">
         <label for="phone">Phone number</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" required value="{{ form.get('phone', '') }}" placeholder="e.g. 0712 345 678">
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required value="{{ form.get('phone', '') }}">
       </fieldset>
       {% if error %}<p class="field-error">{{ error }}</p>{% endif %}
       <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Place order</button>
